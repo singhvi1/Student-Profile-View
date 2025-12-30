@@ -1,172 +1,242 @@
 import React from 'react';
-import { User, MapPin, CreditCard, Clock, Shield, FileText, Activity } from 'lucide-react';
+import { 
+  User, 
+  MapPin, 
+  CreditCard, 
+  Clock, 
+  Shield, 
+  FileText, 
+  Activity, 
+  LogOut, 
+  Bell, 
+  Wrench, 
+  Calendar, 
+  AlertTriangle,
+  ChevronRight
+} from 'lucide-react';
 
 const StudentProfile = () => {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 md:p-8 font-sans">
-      
-      {/* Page Title */}
-      <div className="mb-8 flex justify-between items-center" data-testid="header-profile">
-        <div>
-          <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300">
-            My Profile
-          </h1>
-          <p className="text-slate-400">Welcome back, Rishabh</p>
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
+      {/* Top Navbar */}
+      <nav className="bg-indigo-600 text-white px-6 py-3 flex justify-between items-center shadow-md sticky top-0 z-50" data-testid="nav-main">
+        <div className="flex items-center gap-2">
+          <div className="bg-white/20 p-1.5 rounded-lg">
+            <Shield size={24} strokeWidth={2.5} />
+          </div>
+          <span className="text-xl font-bold tracking-tight">HMS</span>
         </div>
-        <span className="px-4 py-1 rounded-full bg-green-500/20 text-green-400 border border-green-500/30 text-sm font-medium" data-testid="status-checked-in">
-          ● Checked In
-        </span>
-      </div>
+        <div className="flex items-center gap-6">
+          <button className="text-sm font-medium hover:text-indigo-100 transition flex items-center gap-1 cursor-pointer">
+            Profile
+          </button>
+          <div className="flex items-center gap-3 border-l border-white/20 pl-6">
+            <div className="flex flex-col items-end hidden md:flex">
+              <span className="text-sm font-bold leading-none">Vikash Kumar</span>
+              <span className="text-[10px] text-indigo-100">Student ID: HMS22104109</span>
+            </div>
+            <div className="w-10 h-10 rounded-full border-2 border-white/30 overflow-hidden bg-indigo-500 shadow-sm">
+              <img 
+                src="https://api.dicebear.com/7.x/avataaars/svg?seed=Vikash" 
+                alt="Profile" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <button className="ml-2 bg-white/10 hover:bg-white/20 p-2 rounded-lg transition text-white flex items-center gap-2 text-sm font-medium border border-white/10" data-testid="button-logout">
+              <LogOut size={18} />
+              <span className="hidden sm:inline">Logout</span>
+            </button>
+          </div>
+        </div>
+      </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        {/* LEFT COLUMN - Identity Card */}
-        <div className="lg:col-span-1 space-y-6">
-          <div className="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 flex flex-col items-center text-center shadow-xl">
-            <div className="relative mb-4">
-              <div className="w-32 h-32 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 p-1">
-                <div className="w-full h-full rounded-full bg-slate-800 flex items-center justify-center overflow-hidden">
-                   {/* Placeholder for Image */}
-                   <User size={64} className="text-slate-400" />
+      <div className="flex min-h-[calc(100-56px)]">
+        {/* Sidebar */}
+        <aside className="w-64 bg-white border-r border-slate-200 p-4 hidden lg:block" data-testid="sidebar">
+          <nav className="space-y-1">
+            <NavItem icon={<User size={20} />} label="Profile" active />
+            <NavItem icon={<Bell size={20} />} label="Announcements" />
+            <NavItem icon={<Wrench size={20} />} label="Issues" />
+            <NavItem icon={<Calendar size={20} />} label="Leave" />
+            <NavItem icon={<CreditCard size={20} />} label="Payments" />
+            <NavItem icon={<AlertTriangle size={20} />} label="Disciplinary Actions" />
+          </nav>
+        </aside>
+
+        {/* Main Content */}
+        <main className="flex-1 p-6 md:p-8 space-y-8 bg-slate-50/50">
+          
+          {/* Profile Header Card */}
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden" data-testid="card-profile-header">
+            <div className="p-8 md:flex items-start gap-10">
+              <div className="relative group shrink-0 mb-6 md:mb-0">
+                <div className="w-40 h-40 rounded-3xl overflow-hidden border-4 border-slate-50 shadow-xl ring-1 ring-slate-200 relative">
+                  <img 
+                    src="https://api.dicebear.com/7.x/avataaars/svg?seed=Vikash" 
+                    alt="Student" 
+                    className="w-full h-full object-cover bg-indigo-50"
+                  />
+                  <div className="absolute inset-0 bg-indigo-600/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span className="text-xs font-bold text-white bg-indigo-600 px-3 py-1 rounded-full">Edit Photo</span>
+                  </div>
                 </div>
               </div>
-              <div className="absolute bottom-2 right-2 bg-blue-500 p-2 rounded-full border-4 border-slate-800">
-                <Shield size={16} className="text-white" />
+
+              <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+                <div className="space-y-1">
+                  <h1 className="text-4xl font-black text-slate-900 tracking-tight" data-testid="text-name">Vikash Kumar</h1>
+                  <p className="text-indigo-600 font-bold text-lg">vikash@example.com</p>
+                  <p className="text-slate-500 font-medium">Student ID: HMS22104109</p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <InfoItem label="Phone" value="9905812623" />
+                  <InfoItem label="Branch" value="B.Tech CSE" />
+                  <InfoItem label="Year" value="3rd Year" />
+                  <InfoItem label="Room" value="A-101" />
+                  <InfoItem label="Guardian" value="Rajesh Kumar" />
+                  <InfoItem label="Guardian Contact" value="9876543210" />
+                  <div className="col-span-2">
+                    <InfoItem label="Address" value="Patna, Bihar" />
+                  </div>
+                </div>
               </div>
+            </div>
+          </div>
+
+          {/* Quick Actions Section */}
+          <section className="space-y-4">
+            <div className="flex justify-between items-end">
+              <h3 className="text-2xl font-black text-slate-900 tracking-tight">Quick Actions</h3>
+              <button className="text-sm font-bold text-indigo-600 hover:underline">View History</button>
             </div>
             
-            <h2 className="text-2xl font-bold text-white" data-testid="text-student-name">Rishabh Govind Rao</h2>
-            <p className="text-blue-400 font-medium">Civil Engineering • 3rd Year</p>
-            <p className="text-slate-500 text-sm mt-1">ID: PEC-2023-CIV-042</p>
-
-            <div className="w-full mt-6 space-y-3">
-              <div className="flex justify-between text-sm border-b border-white/10 pb-2">
-                <span className="text-slate-400">Phone</span>
-                <span data-testid="text-phone">+91 98765 43210</span>
-              </div>
-              <div className="flex justify-between text-sm border-b border-white/10 pb-2">
-                <span className="text-slate-400">Email</span>
-                <span data-testid="text-email">rishabh@pec.edu</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-400">Blood Group</span>
-                <span data-testid="text-blood-group">O+</span>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <ActionCard 
+                icon={<Wrench size={24} className="text-amber-600" />} 
+                title="Maintenance" 
+                desc="Raise new issue" 
+                color="bg-amber-50" 
+                borderColor="border-amber-100"
+                testid="action-maintenance"
+              />
+              <ActionCard 
+                icon={<Calendar size={24} className="text-purple-600" />} 
+                title="Leave" 
+                desc="Apply new leave" 
+                color="bg-purple-50" 
+                borderColor="border-purple-100"
+                testid="action-leave"
+              />
+              <ActionCard 
+                icon={<CreditCard size={24} className="text-emerald-600" />} 
+                title="Payments" 
+                desc="Pay fees and dues" 
+                color="bg-emerald-50" 
+                borderColor="border-emerald-100"
+                testid="action-payments"
+              />
+              <ActionCard 
+                icon={<AlertTriangle size={24} className="text-rose-600" />} 
+                title="Discipline" 
+                desc="Provide justification" 
+                color="bg-rose-50" 
+                borderColor="border-rose-100"
+                testid="action-discipline"
+              />
             </div>
-          </div>
-          
-          {/* Quick Actions Card */}
-          <div className="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-            <h3 className="text-lg font-semibold mb-4 text-slate-200">Quick Actions</h3>
-            <div className="grid grid-cols-2 gap-3">
-              <button className="p-3 bg-blue-600/20 hover:bg-blue-600/40 text-blue-300 rounded-xl text-sm transition flex flex-col items-center gap-2 border border-blue-500/30 cursor-pointer" data-testid="button-gate-pass">
-                <Clock size={20} /> Gate Pass
-              </button>
-              <button className="p-3 bg-purple-600/20 hover:bg-purple-600/40 text-purple-300 rounded-xl text-sm transition flex flex-col items-center gap-2 border border-purple-500/30 cursor-pointer" data-testid="button-pay-fees">
-                <CreditCard size={20} /> Pay Fees
-              </button>
-              <button className="p-3 bg-orange-600/20 hover:bg-orange-600/40 text-orange-300 rounded-xl text-sm transition flex flex-col items-center gap-2 border border-orange-500/30 cursor-pointer" data-testid="button-complaint">
-                <Activity size={20} /> Complaint
-              </button>
-              <button className="p-3 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 rounded-xl text-sm transition flex flex-col items-center gap-2 border border-emerald-500/30 cursor-pointer" data-testid="button-documents">
-                <FileText size={20} /> Documents
-              </button>
-            </div>
-          </div>
-        </div>
+          </section>
 
-        {/* RIGHT COLUMN - Dashboard Details */}
-        <div className="lg:col-span-2 space-y-6">
-          
-          {/* Top Stats Row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {/* Room Card */}
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-white/10 p-5 rounded-2xl shadow-lg">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 bg-pink-500/20 rounded-lg text-pink-400"><MapPin size={20} /></div>
-                <h3 className="text-slate-400 text-sm font-medium">Room Details</h3>
-              </div>
-              <p className="text-2xl font-bold text-white" data-testid="stat-room">304-B</p>
-              <p className="text-xs text-slate-500">Shivalik Hostel • Block A</p>
-            </div>
-
-            {/* Mess Status */}
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-white/10 p-5 rounded-2xl shadow-lg">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 bg-yellow-500/20 rounded-lg text-yellow-400"><CreditCard size={20} /></div>
-                <h3 className="text-slate-400 text-sm font-medium">Mess Dues</h3>
-              </div>
-              <p className="text-2xl font-bold text-white" data-testid="stat-dues">₹ 0.00</p>
-              <p className="text-xs text-green-400">No Pending Dues</p>
-            </div>
-
-            {/* Attendance/Nights */}
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-white/10 p-5 rounded-2xl shadow-lg">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 bg-cyan-500/20 rounded-lg text-cyan-400"><Activity size={20} /></div>
-                <h3 className="text-slate-400 text-sm font-medium">Attendance</h3>
-              </div>
-              <p className="text-2xl font-bold text-white" data-testid="stat-attendance">92%</p>
-              <p className="text-xs text-slate-500">Present this month</p>
-            </div>
-          </div>
-
-          {/* Recent History / Notification Panel */}
-          <div className="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 min-h-[300px] shadow-xl">
-             <div className="flex justify-between items-center mb-6">
-               <h3 className="text-lg font-semibold text-slate-200">Recent Activity</h3>
-               <button className="text-sm text-blue-400 hover:text-blue-300 cursor-pointer" data-testid="button-view-all">View All</button>
-             </div>
-
-             <div className="space-y-4">
-               {/* Activity Item 1 */}
-               <div className="flex items-center justify-between p-4 bg-slate-800/30 rounded-xl border border-white/5 hover:bg-slate-800/50 transition" data-testid="activity-item-1">
-                 <div className="flex items-center gap-4">
-                   <div className="p-2 bg-green-500/20 rounded-full text-green-400">
-                     <Clock size={18} />
-                   </div>
-                   <div>
-                     <p className="font-medium text-slate-200">Gate Pass Approved</p>
-                     <p className="text-xs text-slate-400">Going to: Market • 5:00 PM Today</p>
-                   </div>
-                 </div>
-                 <span className="text-xs font-bold text-green-400 bg-green-500/10 px-2 py-1 rounded">APPROVED</span>
+          {/* Recent History Grid (Enhanced for aesthetics) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+               <h3 className="text-xl font-bold mb-4 text-slate-900 flex items-center gap-2">
+                 <Activity size={20} className="text-indigo-600" />
+                 Recent Activity
+               </h3>
+               <div className="space-y-3">
+                 <HistoryItem title="Gate Pass Approved" time="5:00 PM Today" status="APPROVED" statusColor="text-emerald-600 bg-emerald-100" />
+                 <HistoryItem title="Maintenance Request" time="In Progress" status="PENDING" statusColor="text-amber-600 bg-amber-100" />
+                 <HistoryItem title="Mess Fee Payment" time="Transaction ID: #Tx99" status="DONE" statusColor="text-slate-500 bg-slate-100" />
                </div>
+            </div>
 
-               {/* Activity Item 2 */}
-               <div className="flex items-center justify-between p-4 bg-slate-800/30 rounded-xl border border-white/5 hover:bg-slate-800/50 transition" data-testid="activity-item-2">
-                 <div className="flex items-center gap-4">
-                   <div className="p-2 bg-red-500/20 rounded-full text-red-400">
-                     <Shield size={18} />
-                   </div>
-                   <div>
-                     <p className="font-medium text-slate-200">Maintenance Request</p>
-                     <p className="text-xs text-slate-400">Issue: Fan not working • Room 304</p>
-                   </div>
+            <div className="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
+               <div className="relative z-10 h-full flex flex-col justify-between">
+                 <div>
+                   <h3 className="text-xl font-bold mb-1">Hostel Announcement</h3>
+                   <p className="text-indigo-100 text-sm">Mess menu updated for the next week.</p>
                  </div>
-                 <span className="text-xs font-bold text-yellow-400 bg-yellow-500/10 px-2 py-1 rounded">IN PROGRESS</span>
-               </div>
-
-                {/* Activity Item 3 */}
-               <div className="flex items-center justify-between p-4 bg-slate-800/30 rounded-xl border border-white/5 hover:bg-slate-800/50 transition" data-testid="activity-item-3">
-                 <div className="flex items-center gap-4">
-                   <div className="p-2 bg-blue-500/20 rounded-full text-blue-400">
-                     <CreditCard size={18} />
+                 <div className="mt-8 flex items-center justify-between">
+                   <div className="flex -space-x-2">
+                     {[1,2,3].map(i => (
+                       <div key={i} className="w-8 h-8 rounded-full border-2 border-indigo-600 bg-indigo-400 overflow-hidden">
+                         <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i+10}`} alt="avatar" />
+                       </div>
+                     ))}
+                     <div className="w-8 h-8 rounded-full border-2 border-indigo-600 bg-white/20 flex items-center justify-center text-[10px] font-bold">+12</div>
                    </div>
-                   <div>
-                     <p className="font-medium text-slate-200">Mess Fee Payment</p>
-                     <p className="text-xs text-slate-400">Transaction ID: #Tx992831</p>
-                   </div>
+                   <button className="bg-white text-indigo-600 px-4 py-2 rounded-xl text-xs font-bold shadow-sm hover:bg-indigo-50 transition">
+                     Read More
+                   </button>
                  </div>
-                 <span className="text-xs font-bold text-slate-400 bg-slate-500/10 px-2 py-1 rounded">COMPLETED</span>
                </div>
-             </div>
+               {/* Decorative background shape */}
+               <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl" />
+            </div>
           </div>
-
-        </div>
+        </main>
       </div>
     </div>
   );
 };
+
+const NavItem = ({ icon, label, active = false }) => (
+  <button className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+    active 
+      ? 'bg-indigo-50 text-indigo-600 shadow-sm border border-indigo-100' 
+      : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
+  }`} data-testid={`nav-item-${label.toLowerCase()}`}>
+    {icon}
+    {label}
+  </button>
+);
+
+const InfoItem = ({ label, value }) => (
+  <div className="space-y-0.5">
+    <p className="text-[10px] uppercase tracking-widest font-black text-slate-400">{label}</p>
+    <p className="text-sm font-bold text-slate-800 leading-tight">{value}</p>
+  </div>
+);
+
+const ActionCard = ({ icon, title, desc, color, borderColor, testid }) => (
+  <button className={`${color} ${borderColor} border-2 p-5 rounded-[2rem] text-left transition-all hover:scale-[1.02] hover:shadow-md cursor-pointer group`} data-testid={testid}>
+    <div className="bg-white p-3 rounded-2xl shadow-sm inline-block mb-4 group-hover:rotate-6 transition-transform">
+      {icon}
+    </div>
+    <h4 className="text-lg font-black text-slate-900 leading-tight">{title}</h4>
+    <p className="text-slate-500 text-xs font-medium mt-1">{desc}</p>
+    <div className="mt-4 flex items-center gap-1 text-[10px] font-black text-slate-400 uppercase tracking-tighter">
+      Execute Action <ChevronRight size={12} strokeWidth={3} />
+    </div>
+  </button>
+);
+
+const HistoryItem = ({ title, time, status, statusColor }) => (
+  <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:border-indigo-200 transition">
+    <div className="flex items-center gap-4">
+      <div className="p-2.5 bg-white rounded-xl shadow-sm">
+        <Clock size={18} className="text-indigo-600" />
+      </div>
+      <div>
+        <p className="font-bold text-slate-900 text-sm leading-tight">{title}</p>
+        <p className="text-[11px] text-slate-500 font-medium">{time}</p>
+      </div>
+    </div>
+    <span className={`text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-wider ${statusColor}`}>
+      {status}
+    </span>
+  </div>
+);
 
 export default StudentProfile;
